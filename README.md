@@ -221,7 +221,7 @@ The two-shock and two-rarefaction problems of the paper are not included.
 
 ## Citation
 
-If you use this code in your research, please cite:
+If you use this code in your research, please cite the software, [doi:10.5281/zenodo.25404208](https://doi.org/10.5281/zenodo.25404208), and the article:
 
 ```bibtex
 @article{Singh2024G13DG,

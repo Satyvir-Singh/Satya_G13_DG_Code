@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it and the accompanying article."
 type: software
 title: "Satya_G13_DG_Code: a modal discontinuous Galerkin solver for Grad's 13-moment equations"
-version: 1.0.0
+version: 1.0.1
+doi: 10.5281/zenodo.25404208
 license: MIT
 repository-code: "https://github.com/Satyvir-Singh/Satya_G13_DG_Code"
 authors:
