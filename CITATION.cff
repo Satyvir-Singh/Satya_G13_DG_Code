@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying article."
+type: software
+title: "Satya_G13_DG_Code: a modal discontinuous Galerkin solver for Grad's 13-moment equations"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Satyvir-Singh/Satya_G13_DG_Code"
+authors:
+  - family-names: Singh
+    given-names: Satyvir
+    orcid: "https://orcid.org/0000-0001-6669-5296"
+    affiliation: "Institute for Applied and Computational Mathematics, RWTH Aachen University, Aachen, Germany"
+abstract: >-
+  One-dimensional modal discontinuous Galerkin solver in Fortran 90 for Grad's
+  13-moment equations of a monatomic gas, with a Rusanov flux, third-order SSP
+  Runge-Kutta time stepping and a positivity-preserving limiter. The shock tube
+  problem is included.
+keywords:
+  - discontinuous Galerkin
+  - Grad 13-moment equations
+  - rarefied gas dynamics
+  - shock tube
+  - Fortran
+preferred-citation:
+  type: article
+  title: "Modal Discontinuous Galerkin Simulations for Grad's 13 Moment Equations: Application to Riemann Problems in the Continuum-Rarefied Flow Regime"
+  authors:
+    - family-names: Singh
+      given-names: Satyvir
+    - family-names: Song
+      given-names: Hang
+    - family-names: Torrilhon
+      given-names: Manuel
+  journal: "Journal of Computational and Theoretical Transport"
+  volume: 53
+  issue: 6
+  start: 398
+  end: 422
+  year: 2024
+  doi: 10.1080/23324309.2024.2342947

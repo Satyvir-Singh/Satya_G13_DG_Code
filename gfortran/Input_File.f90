@@ -19,7 +19,7 @@ MAX_EQ = 5
 ! FILE INFORMATION
 !================================================================
 DIRECTORY_1 = "RESULT_FLOW/"
-DIRECTORY_2 = "INPUT/"
+DIRECTORY_2 = "Input/"
 DIRECTORY_3 = "TIME/"
 DIRECTORY_4 = "RESULT_TIME/"
 DIRECTORY_5 = "Result_Hyperbolicity/"

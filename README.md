@@ -19,7 +19,7 @@ The G13 system is written in conservation form:
 ∂U/∂t  +  ∂F(U)/∂x  =  P(U)
 ```
 
-where the state vector is **U** = (ρ, ρu, ½ρu² + 3/2 p, stress-related, heat-flux-related)ᵀ, **F** is the physical flux vector, and **P** contains relaxation production terms scaled by 1/Kn. The code solves this system on a 1D domain using a high-order DG method and is benchmarked on three canonical Riemann problems spanning a wide range of Knudsen numbers.
+where the state vector is **U** = (ρ, ρu, ½ρu² + 3/2 p, stress-related, heat-flux-related)ᵀ, **F** is the physical flux vector, and **P** contains relaxation production terms scaled by 1/Kn. The code solves this system on a 1D domain using a high-order DG method. The paper applies it to three Riemann problems over a wide range of Knudsen numbers; the shock tube problem is included here.
 
 A key physical result demonstrated by the code is that the G13 system is **only conditionally hyperbolic**: for sufficiently large pressure ratios or Knudsen numbers, the stress–heat-flux state (σ, q) can exit the hyperbolicity region, causing wave speeds to become complex and the solution to break down. The code tracks and outputs this hyperbolicity region to identify these failure modes.
 
@@ -51,7 +51,7 @@ At element interfaces, the **Local Lax–Friedrichs (LLF) / Rusanov flux** is us
 F̂(U⁻, U⁺) = ½ [F(U⁻) + F(U⁺)] − ½ C_max (U⁺ − U⁻)
 ```
 
-The maximum characteristic speed for G13 is C_max = **1.6503** (in normalized units), determined from the eigenstructure of the G13 flux Jacobian.
+The code uses the estimate C_max = |u| + 2√(1.667 p/ρ), evaluated on both sides of each interface.
 
 ### Quadrature
 
@@ -79,7 +79,7 @@ A dedicated `Hyperbolicity_Region` module monitors the normalized stress and hea
 
 ### Convergence
 
-The scheme achieves **(ℓ+1)-th order** spatial convergence in L² for smooth solutions, confirmed numerically for polynomial orders P1 through P4 (2nd to 5th order).
+The design order is ℓ+1 for smooth solutions. A smooth test case for measuring the order is not included.
 
 ---
 
@@ -168,7 +168,7 @@ Edit `Input/INPUT_FILE.txt` to set your simulation parameters:
 | `NELEM_X` | Number of elements in x-direction |
 | `X_MIN`, `X_MAX` | Domain boundaries |
 | `GOV_EQUATION_SWITCH` | Equation system selector |
-| `PROBLEM_SWITCH` | Riemann problem selector (1, 2, or 3) |
+| `PROBLEM_SWITCH` | Problem selector (`SOD_SHOCK_TUBE`) |
 | `DG_ORDER` | Polynomial degree ℓ (e.g., 1=P1, 4=P4) |
 | `MAX_VPOINTS` | Number of quadrature (volume) points |
 | `CFL_NUMBER` | CFL stability parameter (typical: 0.1–0.3) |
@@ -176,7 +176,7 @@ Edit `Input/INPUT_FILE.txt` to set your simulation parameters:
 | `NPRINT` | Output frequency (every N iterations) |
 | `TEMPORAL_SCHEME_SWITCH` | Time integrator choice |
 | `INVISCID_FLUX_SWITCH` | Numerical flux choice (Rusanov/LLF) |
-| `POSITIVE_LIMITER_SWITCH` | Enable/disable positivity limiter (0=off, 1=on) |
+| `POSITIVE_LIMITER_SWITCH` | Enable/disable positivity limiter (`ENABLE` or `DISABLE`) |
 | `GAMMA` | Ratio of specific heats (5/3 for monatomic ideal gas) |
 | `GASR` | Specific gas constant |
 | `PRODUCTION_B` | Relaxation parameter related to Knudsen number |
@@ -197,9 +197,11 @@ This compiles all `.f90` sources and links the executable `dg_code`.
 
 The solver prints progress to stdout and writes output files to:
 - `RESULT_FLOW/` — spatial profiles of ρ, u, p, σ, q at each output time
+- `TIME/` — CPU timing information
+
+Two further outputs are switched off in `Post_Process.f90`; uncomment their calls to use them:
 - `RESULT_TIME/` — time history data
 - `Result_Hyperbolicity/` — (σ̄, q̄) phase-space trajectory relative to the hyperbolicity boundary
-- `TIME/` — CPU timing information
 
 ### 6. Clean build artifacts
 
@@ -209,15 +211,11 @@ make clean
 
 ---
 
-## Test Cases
+## Test Case
 
-Three 1D Riemann problems are provided (selected via `PROBLEM_SWITCH` in the input file), reproducing the results of the companion paper:
-
-| Switch | Test Case | Initial Conditions | Key Feature |
-|--------|-----------|-------------------|-------------|
-| 1 | Shock tube | p₁/p₀ = ρ₁/ρ₀ = 5 | Sub-shocks at high Kn; loss of hyperbolicity at p₁/p₀ ≥ 15 |
-| 2 | Two shock waves | Symmetric counter-propagating | Non-equilibrium in (σ,q) phase space |
-| 3 | Two rarefaction waves | Asymmetric initial data | Asymmetric non-equilibrium profiles |
+The repository contains the shock tube problem, selected with `SOD_SHOCK_TUBE` in the input file. The gas is at rest
+with ρ₁/ρ₀ = p₁/p₀ = 20 and zero stress and heat flux. The left and right states are set in `Initial_Solution.f90`.
+The two-shock and two-rarefaction problems of the paper are not included.
 
 ---
 
@@ -243,7 +241,7 @@ If you use this code in your research, please cite:
 
 ## License
 
-Please contact the author for licensing information.
+MIT, see [LICENSE](LICENSE).
 
 ---
 

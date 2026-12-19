@@ -89,4 +89,4 @@ $(DGSOLVER_DIR)/%.o: Variables_Info.o
 	$(FC) $(FFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) *.mod ./Result_Flow/*.plt ./Result_Hyperbolicity/*.plt ./Result_Time/*.plt ./Time/*.txt $(TARGET)
+	rm -f $(OBJ) *.mod ./RESULT_FLOW/*.plt ./Result_Hyperbolicity/*.plt ./RESULT_TIME/*.plt ./TIME/*.txt $(TARGET)
